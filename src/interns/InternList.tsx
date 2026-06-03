@@ -11,7 +11,12 @@ import {
   ShowButton,
   SelectInput,
   SearchInput,
+  TopToolbar,
+  FilterButton,
+  CreateButton,
+  ExportButton,
 } from "react-admin";
+import { QuickInternCreateButton } from "./QuickInternCreateButton";
 
 const internFilters = [
   <SearchInput source="q" alwaysOn key="q" />,
@@ -34,8 +39,17 @@ const internFilters = [
   />,
 ];
 
+const InternListActions = () => (
+  <TopToolbar>
+    <FilterButton />
+    <CreateButton />
+    <QuickInternCreateButton />
+    <ExportButton />
+  </TopToolbar>
+);
+
 export const InternList = () => (
-  <List filters={internFilters}>
+  <List filters={internFilters} actions={<InternListActions />}>
     <Datagrid rowClick="show">
       <TextField source="firstname" label="Prénom" />
       <TextField source="lastname" label="Nom" />
