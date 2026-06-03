@@ -46,15 +46,49 @@
       "id": 5
     }
   ],
-  "interns" : [
+  "interns": [
     {
       "id": 1,
       "firstname": "haja",
       "lastname": "ravahatra",
       "email": "hajaravahatra@gmail.com",
       "department": "Informatique",
-      "salary": 6000000,
-      "active": true
+      "managerId": 1,
+      "salary": 800
+    },
+    {
+      "id": 2,
+      "firstname": "John",
+      "lastname": "Doe",
+      "email": "john.doe@company.com",
+      "department": "Marketing",
+      "managerId": 2
+    },
+    {
+      "id": 3,
+      "firstname": "Jane",
+      "lastname": "Smith",
+      "email": "jane.smith@company.com",
+      "department": "Informatique",
+      "managerId": 4,
+      "salary": 1000
+    },
+    {
+      "id": 4,
+      "firstname": "Paul",
+      "lastname": "Jacques",
+      "email": "paul.jacques@company.com",
+      "department": "Finance",
+      "managerId": 5
+    },
+    {
+      "id": 5,
+      "firstname": "Sophie",
+      "lastname": "Legrand",
+      "email": "sophie.legrand@company.com",
+      "department": "Informatique",
+      "managerId": 1,
+      "salary": 600
     }
   ]
 }

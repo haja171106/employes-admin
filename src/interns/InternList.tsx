@@ -1,18 +1,60 @@
-import { BooleanField, DataTable, EmailField, List } from "react-admin";
+import {
+  List,
+  Datagrid,
+  TextField,
+  EmailField,
+  NumberField,
+  ReferenceField,
+  FunctionField,
+  EditButton,
+  DeleteButton,
+  SelectInput,
+  SearchInput,
+} from "react-admin";
+
+const internFilters = [
+  <SearchInput source="q" alwaysOn key="q" />,
+  <SelectInput
+    key="department"
+    source="department"
+    label="Département"
+    choices={[
+      { id: "Informatique", name: "Informatique" },
+      { id: "Marketing", name: "Marketing" },
+      { id: "RH", name: "RH" },
+      { id: "Finance", name: "Finance" },
+    ]}
+  />,
+  <SelectInput
+    key="remunerated"
+    source="salary_gte"
+    label="Rémunéré ?"
+    choices={[{ id: 1, name: "Rémunéré" }]}
+  />,
+];
 
 export const InternList = () => (
-  <List>
-    <DataTable>
-      <DataTable.Col source="firstname" />
-      <DataTable.Col source="lastname" />
-      <DataTable.Col source="email">
-        <EmailField source="email" />
-      </DataTable.Col>
-      <DataTable.Col source="department" />
-      <DataTable.NumberCol source="salary" />
-      <DataTable.Col source="active">
-        <BooleanField source="active" />
-      </DataTable.Col>
-    </DataTable>
+  <List filters={internFilters}>
+    <Datagrid>
+      <TextField source="firstname" label="Prénom" />
+      <TextField source="lastname" label="Nom" />
+      <EmailField source="email" label="Email" />
+      <TextField source="department" label="Département" />
+      <NumberField
+        source="salary"
+        label="Rémunération"
+        options={{ style: "currency", currency: "EUR" }}
+        emptyText="Non rémunéré"
+      />
+      <ReferenceField source="managerId" reference="employes" label="Manager">
+        <FunctionField
+          render={(record: { firstname: string; lastname: string }) =>
+            `${record.firstname} ${record.lastname}`
+          }
+        />
+      </ReferenceField>
+      <EditButton />
+      <DeleteButton />
+    </Datagrid>
   </List>
 );
