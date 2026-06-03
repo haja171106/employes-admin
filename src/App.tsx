@@ -8,7 +8,7 @@ import { EmployeeShow } from "./employees/EmployeeShow";
 import { InternList } from "./interns/InternList";
 
 const App = () => (
-  <Admin dataProvider={jsonServerProvider("http://localhost:3002")}>
+  <Admin dataProvider={jsonServerProvider(import.meta.env.VITE_API_URL)}>
     <Resource
       name="employes"
       list={EmployeeList}
