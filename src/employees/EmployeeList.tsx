@@ -9,6 +9,7 @@ import {
   EditButton,
   DeleteButton,
 } from "react-admin";
+import { QuickStatusToggle } from "./QuickStatusToggle";
 
 const employeeFilters = [
   <SearchInput source="q" alwaysOn key="q" />,
@@ -38,6 +39,7 @@ export const EmployeeList = () => (
         options={{ style: "currency", currency: "EUR" }}
       />
       <BooleanField source="active" label="Actif" />
+      <QuickStatusToggle />
       <EditButton />
       <DeleteButton />
     </Datagrid>
