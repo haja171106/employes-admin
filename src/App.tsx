@@ -7,6 +7,9 @@ import { EmployeeEdit } from "./employees/EmployeeEdit";
 import { EmployeeShow } from "./employees/EmployeeShow";
 import { InternList } from "./interns/InternList";
 
+import { InternCreate } from "./interns/InternCreate";
+import { InternEdit } from "./interns/InternEdit";
+
 const App = () => (
   <Admin dataProvider={jsonServerProvider(import.meta.env.VITE_API_URL)}>
     <Resource
@@ -16,7 +19,12 @@ const App = () => (
       edit={EmployeeEdit}
       show={EmployeeShow}
     />
-    <Resource name="interns" list={InternList} />
+    <Resource
+      name="interns"
+      list={InternList}
+      create={InternCreate}
+      edit={InternEdit}
+    />
   </Admin>
 );
 
