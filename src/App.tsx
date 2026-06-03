@@ -9,6 +9,7 @@ import { InternList } from "./interns/InternList";
 
 import { InternCreate } from "./interns/InternCreate";
 import { InternEdit } from "./interns/InternEdit";
+import { InternShow } from "./interns/InternShow";
 
 const App = () => (
   <Admin dataProvider={jsonServerProvider(import.meta.env.VITE_API_URL)}>
@@ -24,6 +25,7 @@ const App = () => (
       list={InternList}
       create={InternCreate}
       edit={InternEdit}
+      show={InternShow}
     />
   </Admin>
 );

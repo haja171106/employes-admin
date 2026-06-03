@@ -8,6 +8,7 @@ import {
   FunctionField,
   EditButton,
   DeleteButton,
+  ShowButton,
   SelectInput,
   SearchInput,
 } from "react-admin";
@@ -35,7 +36,7 @@ const internFilters = [
 
 export const InternList = () => (
   <List filters={internFilters}>
-    <Datagrid>
+    <Datagrid rowClick="show">
       <TextField source="firstname" label="Prénom" />
       <TextField source="lastname" label="Nom" />
       <EmailField source="email" label="Email" />
@@ -53,6 +54,7 @@ export const InternList = () => (
           }
         />
       </ReferenceField>
+      <ShowButton />
       <EditButton />
       <DeleteButton />
     </Datagrid>
