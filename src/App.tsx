@@ -11,8 +11,13 @@ import { InternCreate } from "./interns/InternCreate";
 import { InternEdit } from "./interns/InternEdit";
 import { InternShow } from "./interns/InternShow";
 
+import { Dashboard } from "./Dashboard";
+
 const App = () => (
-  <Admin dataProvider={jsonServerProvider(import.meta.env.VITE_API_URL)}>
+  <Admin
+    dashboard={Dashboard}
+    dataProvider={jsonServerProvider(import.meta.env.VITE_API_URL)}
+  >
     <Resource
       name="employes"
       list={EmployeeList}
